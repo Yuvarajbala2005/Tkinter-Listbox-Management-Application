@@ -1,0 +1,73 @@
+from tkinter import *
+from tkinter import messagebox
+
+windows = Tk()
+windows.title("YUVA")
+windows.geometry("500x700")
+
+def submit():
+    en_data= box.get()
+    lstbox.insert(END,en_data)
+
+def select():
+    data= lstbox.get(ANCHOR)
+    messagebox.showinfo("message",data)
+
+def update():
+    if (box.get() !=""):
+        uid = lstbox.index(ANCHOR)
+        upid = box.get()
+        lstbox.delete(ANCHOR)
+        lstbox.insert(uid,upid)
+        box.delete(0,END)
+
+    else :
+        messagebox.showerror("ERROR","Select Any Option")
+
+def delete():
+    lstbox.delete(ANCHOR)
+    box.delete(0,END)
+
+def delete_all():
+    for i in reversed(lstbox.curselection()):
+        lstbox.delete(i)
+
+
+def latbind(event):
+    id= lstbox.curselection()
+    data=lstbox.get(id)
+    mdata.set(data)
+
+
+
+    
+mdata=StringVar()
+box = Entry(windows,width=30,font=("times",10,"normal"),textvariable=mdata)
+box.pack(pady=10)
+
+lstbox = Listbox(windows,width=30,height=15,selectmode=EXTENDED)
+lstbox.pack(pady=10)
+
+name =["C","C++","Java","Python","CSS","Javascript"]
+
+for data in name:
+    lstbox.insert(END,data)
+
+#lstbox.bind("<<ListboxSelect>>",latbind)
+
+sub_button = Button(windows,text="SUBMIT",width=10,font=("times",10,"normal"),bg="green",fg="white",command=submit)
+sub_button.pack(pady=10)
+
+sel_button = Button(windows,text="SELECT",width=10,font=("times",10,"normal"),bg="blue",fg="black",command=select)
+sel_button.pack(pady=10)
+
+upd_button = Button(windows,text="UPDATE",width=10,font=("times",10,"normal"),bg="orange",fg="black",command=update)
+upd_button.pack(pady=10)
+
+del_button = Button(windows,text="DELETE",width=10,font=("times",10,"normal"),bg="red",fg="black",command=delete)
+del_button.pack(pady=10)
+
+dela_button = Button(windows,text="DELETE ALL",width=10,font=("times",10,"normal"),bg="red",fg="black",command=delete_all)
+dela_button.pack(pady=10)
+
+mainloop()
